@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "the-plan",
+    "label": "The Plan",
+    "file": "pages/the-plan.html"
+  },
+  {
+    "slug": "kickoff",
+    "label": "Kickoff",
+    "file": "pages/kickoff.html"
+  },
+  {
+    "slug": "data-report",
+    "label": "Data Report",
+    "file": "pages/data-report.html"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "order": ["the-plan", "kickoff", "data-report"],
+  "labels": {
+    "the-plan": "The Plan",
+    "kickoff": "Kickoff",
+    "data-report": "Data Report"
+  }
+}
