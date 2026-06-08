@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEN Blueprint — Working Group</title>
+<style>
+:root {
+  --rivet-navy: #1e2a4a;
+  --rivet-navy-deep: #151f37;
+  --rivet-navy-soft: #2a3a5c;
+  --rivet-orange: #ed895a;
+  --rivet-orange-soft: #f4a57f;
+  --rivet-orange-deep: #d56a3a;
+  --rivet-white: #fafafa;
+  --rivet-muted: #9aa7bf;
+  --rivet-card: rgba(255,255,255,0.04);
+  --rivet-card-border: rgba(255,255,255,0.08);
+  --orange-glow: rgba(237,137,90,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--rivet-navy);
+  color: var(--rivet-white);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Hero */
+.hero { padding: 20px 0 48px; }
+.hero-badge {
+  display: inline-block;
+  background: var(--orange-glow);
+  color: var(--rivet-orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.hero h1 .accent { color: var(--rivet-orange); }
+.hero-sub {
+  font-size: 19px;
+  color: var(--rivet-muted);
+  line-height: 1.5;
+  max-width: 680px;
+  margin: 0 0 12px;
+}
+.muted { color: var(--rivet-muted); }
+
+/* Section */
+.section { padding: 56px 0 24px; }
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-intro {
+  color: var(--rivet-muted);
+  font-size: 16px;
+  margin: 0 0 28px;
+  line-height: 1.55;
+}
+
+/* Impact Bar */
+.impact-bar {
+  background: linear-gradient(135deg, var(--rivet-navy-soft) 0%, var(--rivet-navy-deep) 100%);
+  border: 1px solid var(--rivet-card-border);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 24px 0;
+}
+.impact-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rivet-orange);
+  margin-bottom: 14px;
+}
+.impact-headline {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--rivet-white);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.impact-sub {
+  font-size: 16px;
+  color: var(--rivet-muted);
+  line-height: 1.55;
+}
+
+/* Math Grid */
+.math-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.math-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--rivet-card-border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.math-card-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--rivet-orange);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.math-card-label {
+  font-size: 12px;
+  color: var(--rivet-muted);
+  line-height: 1.4;
+}
+
+/* Feedback Cards */
+.feedback-stack { display: flex; flex-direction: column; gap: 16px; }
+.feedback-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--rivet-card-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+.feedback-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.feedback-card-num {
+  font-size: 11px;
+  color: var(--rivet-muted);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+.feedback-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rivet-white);
+  flex: 1;
+}
+.feedback-card-desc {
+  color: var(--rivet-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.feedback-card-action {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--rivet-muted);
+  border-left: 3px solid var(--rivet-orange);
+  padding-left: 12px;
+  line-height: 1.5;
+}
+
+/* Status Badges */
+.badge-accepted {
+  display: inline-block;
+  background: rgba(72,187,120,0.15);
+  color: #48bb78;
+  border: 1px solid rgba(72,187,120,0.3);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-discussion {
+  display: inline-block;
+  background: rgba(237,189,90,0.15);
+  color: #edbd5a;
+  border: 1px solid rgba(237,189,90,0.3);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-noted {
+  display: inline-block;
+  background: rgba(74,144,217,0.15);
+  color: #4a90d9;
+  border: 1px solid rgba(74,144,217,0.3);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Action Cards */
+.action-card {
+  display: flex;
+  gap: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--rivet-card-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 14px;
+}
+.action-card-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--rivet-orange);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+}
+.action-card-body { flex: 1; }
+.action-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rivet-white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.action-card-desc {
+  font-size: 14px;
+  color: var(--rivet-muted);
+  line-height: 1.55;
+}
+.new-badge {
+  display: inline-block;
+  background: var(--orange-glow);
+  color: var(--rivet-orange);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Decision Log Empty State */
+.empty-state {
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed var(--rivet-card-border);
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+}
+.empty-state-text {
+  font-size: 15px;
+  color: var(--rivet-muted);
+  line-height: 1.55;
+}
+.empty-state-icon {
+  font-size: 20px;
+  color: var(--rivet-muted);
+  margin-bottom: 14px;
+  opacity: 0.5;
+}
+
+/* Question Cards */
+.question-card {
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid var(--rivet-orange);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  color: var(--rivet-white);
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px 40px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--rivet-muted);
+  border-top: 1px solid var(--rivet-card-border);
+  padding-top: 24px;
+  margin-top: 48px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .container { padding: 0 18px; }
+  .hero h1 { font-size: 34px; }
+  .hero-sub { font-size: 16px; }
+  .section-title { font-size: 24px; }
+  .impact-bar { padding: 28px 22px; }
+  .impact-headline { font-size: 22px; }
+  .math-grid { grid-template-columns: 1fr; }
+  .action-card { flex-direction: column; gap: 12px; }
+  .action-card-num { width: auto; }
+  .feedback-card-header { gap: 8px; }
+  footer { padding: 0 18px 32px; padding-top: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">Working Group</div>
+    <h1>BEN Blueprint <span class="accent">Working Group</span></h1>
+    <p class="hero-sub">Living document. Tracking feedback, decisions, and next steps as the working group refines the retention plan.</p>
+    <p class="muted" style="font-size:13px; margin-top:8px;">Last updated: June 2026</p>
+  </div>
+
+  <!-- Section 1: Mike Sher's Feedback -->
+  <div class="section">
+    <div class="section-label">Feedback &mdash; Round 1</div>
+    <h2 class="section-title">Mike Sher&rsquo;s Response</h2>
+    <p class="section-intro">Mike reviewed the plan and data report. His feedback groups into three areas: a data correction, plan additions, and new operational ideas.</p>
+
+    <div class="feedback-stack">
+
+      <!-- Feedback 1 -->
+      <div class="feedback-card">
+        <div class="feedback-card-header">
+          <span class="feedback-card-num">#1</span>
+          <span class="feedback-card-title">Member Count Correction</span>
+          <span class="badge-accepted">Accepted</span>
+        </div>
+        <p class="feedback-card-desc">Currently at 67 members with Mike Elder out.</p>
+        <div class="feedback-card-action">Action: Data Report updated to reflect 67 active members.</div>
+      </div>
+
+      <!-- Feedback 2 -->
+      <div class="feedback-card">
+        <div class="feedback-card-header">
+          <span class="feedback-card-num">#2</span>
+          <span class="feedback-card-title">Power Team Leaders</span>
+          <span class="badge-discussion">Discussion Needed</span>
+        </div>
+        <p class="feedback-card-desc">Add a fourth item to the 6-week plan: find leaders for all six power teams, plus one member responsible for assisting in maintaining and growing each power team. They should have their first meeting on the calendar.</p>
+        <div class="feedback-card-action">Note: Expands the original 3-step plan. Needs working group alignment on who the 6 PT leaders would be.</div>
+      </div>
+
+      <!-- Feedback 3 -->
+      <div class="feedback-card">
+        <div class="feedback-card-header">
+          <span class="feedback-card-num">#3</span>
+          <span class="feedback-card-title">Power Team Meeting Time</span>
+          <span class="badge-discussion">Discussion Needed</span>
+        </div>
+        <p class="feedback-card-desc">Allow the six power team leaders to have time during the meeting to report on members they&rsquo;re looking for. This replaces Josh reading the categories list &mdash; the actual leaders speak to who fits their team.</p>
+        <div class="feedback-card-action">Note: Changes meeting structure. Needs Scott&rsquo;s sign-off on agenda time.</div>
+      </div>
+
+      <!-- Feedback 4 -->
+      <div class="feedback-card">
+        <div class="feedback-card-header">
+          <span class="feedback-card-num">#4</span>
+          <span class="feedback-card-title">Visitor Host &rarr; Membership Handoff</span>
+          <span class="badge-noted">Noted</span>
+        </div>
+        <p class="feedback-card-desc">Create a procedure for a clean handoff from visitor host to membership committee when visitors apply. Visitor hosts have good intel that the committee should consider &mdash; could speed up approvals and denials.</p>
+        <div class="feedback-card-action">Note: New operational process. Not in original scope but worth building.</div>
+      </div>
+
+      <!-- Feedback 5 -->
+      <div class="feedback-card">
+        <div class="feedback-card-header">
+          <span class="feedback-card-num">#5</span>
+          <span class="feedback-card-title">Visitor Host Committee Cleanup</span>
+          <span class="badge-noted">Noted</span>
+        </div>
+        <p class="feedback-card-desc">Clean up and define the visitor host committee to create a better welcome environment and a clear roadmap for visitor follow-up so we don&rsquo;t miss opportunities.</p>
+        <div class="feedback-card-action">Note: Pairs with item 4. Could be part of a Phase 2 effort.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section 2: Revised Action Plan -->
+  <div class="section">
+    <div class="section-label">Revised Plan</div>
+    <h2 class="section-title">Updated Actions &mdash; Pending Working Group Review</h2>
+    <p class="section-intro">The original plan proposed 3 action items in 6 weeks. Mike&rsquo;s feedback suggests expanding to 5. Below is the proposed revision &mdash; not final until the working group meets.</p>
+
+    <!-- Action 1 -->
+    <div class="action-card">
+      <div class="action-card-num">1</div>
+      <div class="action-card-body">
+        <div class="action-card-title">Interview the top 5 &mdash; learn what works.</div>
+        <p class="action-card-desc">Mike Sher (91 RGO), Spencer Roed ($247K TYFCB), Nate Varilone (16 RGO), Paul Manion (17 RGO), Jes Burk (10 RGO). Find out what they actually do in their 1:1s and how they make themselves easy to refer. Turn it into a playbook.</p>
+      </div>
+    </div>
+
+    <!-- Action 2 -->
+    <div class="action-card">
+      <div class="action-card-num">2</div>
+      <div class="action-card-body">
+        <div class="action-card-title">Interview 5 from the middle &mdash; learn what&rsquo;s blocking.</div>
+        <p class="action-card-desc">Sari Cicurel (25 1:1s, 0 referrals out), Vince Beekel (16 1:1s, $175 TYFCB), Donald Gillies (12 1:1s, $0), Joel Boyd ($13K but 0 referrals given), Lisa Stephens (2 1:1s, $0). Something specific is preventing them from getting value.</p>
+      </div>
+    </div>
+
+    <!-- Action 3 -->
+    <div class="action-card">
+      <div class="action-card-num">3</div>
+      <div class="action-card-body">
+        <div class="action-card-title">Direct outreach to at-risk members.</div>
+        <p class="action-card-desc">Steven Hessler (0 RGO, 3 1:1s), Shea Szabo (0 everything), Jack Cahn (P=0 this quarter). Personal conversation from Scott or Paul: &ldquo;How&rsquo;s BNI going for you?&rdquo;</p>
+      </div>
+    </div>
+
+    <!-- Action 4 -->
+    <div class="action-card">
+      <div class="action-card-num">4</div>
+      <div class="action-card-body">
+        <div class="action-card-title">Find leaders for all 6 Power Teams.<span class="new-badge">New</span></div>
+        <p class="action-card-desc">Identify a captain + one support member for each power team. Get first meetings on the calendar within the 6-week window.</p>
+      </div>
+    </div>
+
+    <!-- Action 5 -->
+    <div class="action-card">
+      <div class="action-card-num">5</div>
+      <div class="action-card-body">
+        <div class="action-card-title">Give PT leaders meeting airtime.<span class="new-badge">New</span></div>
+        <p class="action-card-desc">Replace the category list read-out with live reports from power team leaders about who they&rsquo;re looking for. More personal, more effective.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Decision Log -->
+  <div class="section">
+    <div class="section-label">Decisions</div>
+    <h2 class="section-title">Decision Log</h2>
+    <p class="section-intro">Tracking decisions as the working group meets. Updated after each session.</p>
+
+    <div class="empty-state">
+      <div class="empty-state-icon">&mdash;</div>
+      <p class="empty-state-text">No decisions logged yet. This section will be updated after the first working group meeting.</p>
+    </div>
+  </div>
+
+  <!-- Section 4: Open Questions -->
+  <div class="section">
+    <div class="section-label">Open Items</div>
+    <h2 class="section-title">Questions for the Working Group</h2>
+
+    <div class="question-card">Do we expand the 6-week timeline to accommodate Power Team leader recruitment?</div>
+    <div class="question-card">Who owns the visitor host &rarr; membership committee handoff process?</div>
+    <div class="question-card">When does the first working group meeting happen? Proposed: after a Thursday meeting.</div>
+    <div class="question-card">Should visitor host improvements be Phase 1 or Phase 2?</div>
+  </div>
+
+</div>
+
+<footer>
+  The BEN Blueprint &bull; BNI Business Executive Network &bull; June 2026 &bull; Prepared by Matt Sitek / Rivet Automation Services
+</footer>
+
+</body>
+</html>
