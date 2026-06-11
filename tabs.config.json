@@ -1,9 +1,10 @@
 {
-    "order": ["the-plan", "kickoff", "data-report", "working-group"],
+    "order": ["the-plan", "kickoff", "data-report", "working-group", "breakfast-club-1"],
     "labels": {
           "the-plan": "The Plan",
           "kickoff": "Kickoff",
           "data-report": "Data Report",
           "working-group": "Working Group"
+          "breakfast-club-1": "Breakfast Club 1"
     }
 }
