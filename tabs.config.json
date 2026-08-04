@@ -1,11 +1,13 @@
 {
-  "order": ["the-plan", "kickoff", "data-report", "breakfast-club-1", "july-15-update"],
+  "order": ["the-plan", "kickoff", "data-report", "breakfast-club-1", "july-15-update", "final-plan", "revised-plan", "rollout-playbook"],
   "labels": {
     "the-plan": "The Plan",
     "kickoff": "Kickoff",
     "data-report": "Data Report",
     "breakfast-club-1": "Breakfast Club #1",
-    "july-15-update": "July 15 Update"
-    "final-plan": "Final Plan"
+    "july-15-update": "July 15 Update",
+    "final-plan": "Final Plan",
+    "revised-plan": "Revised Plan",
+    "rollout-playbook": "Rollout Playbook"
   }
 }
