@@ -13,5 +13,40 @@
     "slug": "data-report",
     "label": "Data Report",
     "file": "pages/data-report.html"
+  },
+  {
+    "slug": "breakfast-club-1",
+    "label": "Breakfast Club #1",
+    "file": "pages/breakfast-club-1.html"
+  },
+  {
+    "slug": "july-15-update",
+    "label": "July 15 Update",
+    "file": "pages/july-15-update.html"
+  },
+  {
+    "slug": "final-plan",
+    "label": "Final Plan",
+    "file": "pages/final-plan.html"
+  },
+  {
+    "slug": "working-group",
+    "label": "Working Group",
+    "file": "pages/working-group.html"
+  },
+  {
+    "slug": "revised-plan",
+    "label": "Revised Plan",
+    "file": "pages/revised-plan.html"
+  },
+  {
+    "slug": "rollout-playbook",
+    "label": "Rollout Playbook",
+    "file": "pages/rollout-playbook.html"
+  },
+  {
+    "slug": "teams",
+    "label": "Teams & Decisions",
+    "file": "pages/teams.html"
   }
 ]
