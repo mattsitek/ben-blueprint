@@ -48,5 +48,10 @@
     "slug": "teams",
     "label": "Teams & Decisions",
     "file": "pages/teams.html"
+  },
+  {
+    "slug": "launch",
+    "label": "Launch & Next Steps",
+    "file": "pages/launch.html"
   }
 ]

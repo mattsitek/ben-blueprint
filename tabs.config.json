@@ -1,5 +1,5 @@
 {
-  "order": ["the-plan", "kickoff", "data-report", "breakfast-club-1", "july-15-update", "final-plan", "working-group", "revised-plan", "rollout-playbook", "teams"],
+  "order": ["the-plan", "kickoff", "data-report", "breakfast-club-1", "july-15-update", "final-plan", "working-group", "revised-plan", "rollout-playbook", "teams", "launch"],
   "labels": {
     "the-plan": "The Plan",
     "kickoff": "Kickoff",
@@ -10,6 +10,7 @@
     "working-group": "Working Group",
     "revised-plan": "Revised Plan",
     "rollout-playbook": "Rollout Playbook",
-    "teams": "Teams & Decisions"
+    "teams": "Teams & Decisions",
+    "launch": "Launch & Next Steps"
   }
 }
